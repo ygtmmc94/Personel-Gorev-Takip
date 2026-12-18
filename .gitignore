@@ -1,0 +1,8 @@
+*.sqlite*
+*.pem
+*.key
+pano.json
+.DS_Store
+__pycache__/
+*.app/
+.build/

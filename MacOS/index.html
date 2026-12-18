@@ -1,0 +1,208 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px -apple-system,sans-serif;color:#20283e;display:flex;height:100vh;background:#fafbfd;--line:#e2e6ef;--vio:#6248da}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid var(--line);padding:9px 12px;border-radius:8px;outline-color:var(--vio);min-width:0}button,select{cursor:pointer}button{font-weight:550}button:hover,select:hover{filter:brightness(.96)}.primary{background:var(--vio);border-color:transparent;color:white}svg{width:17px;height:17px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+aside{background:#191e35;width:210px;color:#c3c9dc;padding:26px 14px 18px;display:flex;flex-direction:column;flex-shrink:0}aside button,aside select{background:none;border:none;text-align:left;width:100%;padding:12px;margin:2px 0}aside button:hover,aside .active{color:white;background:#323953}aside .active{background:#433979;color:#fff}aside svg{margin-right:10px}aside small{font-size:10px;color:#929ab7;letter-spacing:1.6px;margin:32px 12px 9px;font-weight:bold}.brand{color:white;font-size:17px;font-weight:700;display:flex;align-items:center;margin:0 6px 8px;gap:10px;letter-spacing:-.4px}.logo{border-radius:10px;background:#7358f4;display:flex;gap:4px;padding:10px}.logo i{width:4px;background:white;height:13px;border-radius:4px}.logo i:nth-child(2){height:19px}.logo i:last-child{height:9px}
+main{flex:1;min-width:0;display:flex;flex-direction:column}header,.row,footer{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid var(--line);padding:14px 28px;color:#636c82;font-size:13px}section{padding:25px 28px 14px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.7px}h2{font-size:21px}p{color:#757e93;font-size:13px;margin-top:7px}.grow{flex:1}.filters{margin-top:23px;font-size:13px}.filters input{width:220px}.filters select{max-width:170px}
+#content{overflow:auto;flex:1;padding:5px 28px 18px}.board{display:grid;grid-template-columns:repeat(4,minmax(182px,1fr));gap:13px;min-height:100%}.lane{background:#eef1f7;border-radius:13px;padding:10px;outline-offset:-2px}.over{outline:2px dashed #9985fa}.lane>.row{padding:3px 4px 13px;font-size:13px;font-weight:650;gap:7px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%}.count{color:#707b90;background:#e1e6f0;border-radius:6px;padding:2px 6px;font-size:11px}.plain{border:none;background:none;padding:4px;color:#778097}.card{background:white;border:1px solid #e1e6ee;border-radius:10px;padding:15px;margin-bottom:11px;box-shadow:0 2px 3px #1e233409;cursor:pointer}.card:hover{border-color:#ab9df2}.card h3{font-size:15px;line-height:1.4;margin:12px 0 10px;letter-spacing:-.2px;overflow-wrap:anywhere}.tag{font-size:11px;border-radius:5px;padding:4px 7px;font-weight:600;white-space:nowrap}.key,footer{font-size:12px;color:#747e95}footer{margin-top:16px;gap:6px}footer svg{width:14px}.avatar{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:bold;font-size:11px;flex-shrink:0}.late,.danger{color:#c34247}.add{width:100%;padding:8px;font-size:13px}.add:hover,.plain:hover{background:#e3e7f2}
+dialog{width:545px;border:0;border-radius:16px;color:inherit;padding:25px;box-shadow:0 16px 70px #12163033}dialog::backdrop{background:#11193060}label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:550;margin-top:15px;flex:1;min-width:0}label>*{font-weight:400}textarea{resize:vertical;min-height:66px}form .row:last-child{margin-top:20px}.entry{border-bottom:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}.history{max-height:130px;overflow:auto;font-size:13px}table{width:100%;border-collapse:collapse;background:white;font-size:13px}td,th{padding:14px 10px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:#68738b}tbody tr:hover{background:#f2f1ff;cursor:pointer}.bottom{margin-top:auto;border-top:1px solid #393f55;padding-top:10px}#toast{position:fixed;bottom:24px;left:50%;background:#21263e;color:white;padding:12px 18px;border-radius:10px;pointer-events:none}#toast:empty{display:none}#err{color:#ba3545}.muted{color:#838ca1;font-size:12px}@media(max-width:1140px){aside{width:178px;padding:20px 8px}.brand{font-size:15px}section,header,#content{padding-left:15px;padding-right:15px}.board{gap:8px;grid-template-columns:repeat(4,minmax(171px,1fr))}.lane{padding:6px}.card{padding:11px}.filters input{width:150px}.filters{gap:5px}.filters select{max-width:135px}}
+
+aside{overflow:auto}aside button{padding:9px 11px}.locked>aside,.locked>main,body:not(.locked)>#login{display:none}
+#login{width:100%;background:radial-gradient(circle at 50% 0,#443d82,#191e35 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto}
+#login .brand{margin-bottom:24px;font-size:21px}#signin{background:white;border-radius:18px;padding:32px;width:min(400px,92vw);box-shadow:0 15px 70px #0002}#signin button,progress{width:100%;margin-top:16px;accent-color:var(--vio)}#error,#offline{color:#c94646}#offline{position:fixed;top:0;background:white;z-index:8}.filters{flex-wrap:wrap}.bottom{overflow-wrap:anywhere}#toast{max-width:60%;overflow-wrap:anywhere}
+@media(max-width:850px){body:not(.locked){flex-direction:column}aside{width:100%;flex-direction:row;align-items:center;padding:5px}aside button{width:auto;white-space:nowrap}aside small,.brand,.bottom .row{display:none}.bottom{display:flex;margin:0;padding:0;border:0}header{display:none}main{min-height:0}section{padding-top:12px}.filters{margin-top:10px}h1{font-size:21px}.board{grid-template-columns:repeat(4,238px)}}
+</style><div id="login"></div><div id="offline"></div>
+<aside id="side"></aside><main><header id="top"></header><section id="bar"></section><div id="content"></div></main><dialog id="modal"></dialog><div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths={board:'M3 3h18v18H3z M9 3v18M15 3v18',list:'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',team:'M15 20v-2a6 5 0 0 0-12 0v2M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 1 0 0 7M16 4q6 3 0 6M17 14q5 1 4 6',date:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',plus:'M5 12h14M12 5v14',save:'M12 3v12M7 10l5 5 5-5M4 15v6h16v-6',chat:'M3 4h18v13H9l-6 4z',check:'M4 12l5 5L20 6',box:'M3 3h18v5H3zM5 8v13h14V8M10 12h4'}
+const icon=k=>'<svg viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+const day=(n=0)=>{let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const date=s=>new Date(s+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short',...(s.slice(0,4)==day().slice(0,4)?{}:{year:'numeric'})})
+const states=['Yapılacak','Devam ediyor','İncelemede','Tamamlandı'],colors=['#8995ab','#4c83ee','#eea130','#23b486'],priorities=['Düşük','Orta','Yüksek'],types=['Görev','Hata','İyileştirme'],tabs=['Görev panosu','Görev listesi','Personel','Arşiv','Sprintler','Raporlar','Bildirimler']
+const palette=[['#eee9ff','#6641c6'],['#ffe7eb','#be3856'],['#daf3f0','#187468'],['#e1edff','#3465bb'],['#fff0d9','#ab621b']]
+let db=null,me=0,page=0,q='',who=-1,priority=-1,late=false,drag=null,timer
+function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2400)}
+function avatar(i){let n=db.users[i].name,c=palette[i%5];return '<span class="avatar" style="background:'+c[0]+';color:'+c[1]+'" title="'+esc(n)+'">'+esc(n.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toLocaleUpperCase('tr'))+'</span>'}
+const options=(arr,id)=>arr.map((s,i)=>s==null?'':'<option value="'+i+'" '+(i==id?'selected':'')+'>'+esc(s)+'</option>').join('')
+const names=()=>db.users.map(u=>u?.name),overdue=t=>t.state!=3&&t.end<day(),find=id=>db.tasks.find(t=>t.id==id)
+function go(i){if(busy)return;page=i;q='';who=priority=-1;late=false;render()}
+function render(){
+$('side').innerHTML='<div class="brand"><span class="logo"><i></i><i></i><i></i></span>Görev Takip</div><small>ÇALIŞMA ALANI</small>'+tabs.map((s,i)=>'<button class="'+(page==i?'active':'')+'" onclick="go('+i+')">'+icon(['board','list','team','box','date','list','chat'][i])+s+(i==6&&notes.some(n=>!n[4])?' · '+notes.filter(n=>!n[4]).length:'')+'</button>').join('')+'<div class="grow"></div>'+(admin()&&db.tasks.some(t=>t.demo)?'<button onclick="clearDemo()">Örnekleri temizle</button>':'')+(admin()?'<button onclick="importOld()">Eski görevleri aktar</button><button onclick="backup()">'+icon('save')+'Pano yedeği</button>':'')+(network?'<button onclick="share()">Ekip bağlantısı '+(network.url?'●':'')+'</button>':'')+'<div class="bottom"><div class="row">'+avatar(me)+'<b>'+esc(names()[me])+'</b></div><button onclick="credentials()">Parolamı değiştir</button><button onclick="logout()">Çıkış yap</button></div>'
+$('top').innerHTML='Personel Görev Takip　 /　 <b>'+tabs[page]+'</b><div class="grow"></div>'+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})
+if(page>=4)return extraPage()
+let a=db.tasks.filter(t=>!t.archived&&(sp<0||(t.sprint||0)==sp))
+$('bar').innerHTML='<div class="row"><div class="grow"><h1>'+tabs[page]+'</h1><p>'+(page==2?'Görev atamak için ekip üyelerini yönet.':page==3?'Arşivlenen görevleri buradan geri alabilirsin.':a.length+' görev　·　'+a.filter(t=>t.state==3).length+' tamamlandı　·　'+a.filter(overdue).length+' gecikti')+'</p></div>'+(admin()&&page!=3?'<button class="primary" onclick="'+(page==2?'person()':'edit()')+'">'+icon('plus')+(page==2?' Personel ekle':' Yeni görev')+'</button>':'')+'</div>'+(page==2?'':'<div class="row filters">'+sprintPicker(sp)+'<input type="search" placeholder="Görev ara…" value="'+esc(q)+'" oninput="q=this.value;draw()"><select onchange="who=+this.value;draw()"><option value="-1">Tüm personel</option>'+options(names(),who)+'</select><select onchange="priority=+this.value;draw()"><option value="-1">Tüm öncelikler</option>'+options(priorities,priority)+'</select><button class="'+(late?'primary':'')+'" onclick="late=!late;render()">Gecikenler</button><button class="plain" onclick="sp=-1;go(page)">Sıfırla</button></div>')
+draw()}
+
+function tag(t){let c=palette[t.type];return '<span class="tag" style="background:'+c[0]+';color:'+c[1]+'">'+types[t.type]+'</span>'}
+const pr=t=>'<span style="font-size:12px;color:'+['#3076bc','#99611b','#c63f48'][t.priority]+'">'+['↓','＝','↑'][t.priority]+' '+priorities[t.priority]+'</span>'
+const due=t=>'<span class="'+(overdue(t)?'late':'')+'">'+icon(t.state==3?'check':'date')+' '+date(t.end)+'</span>'
+const can=t=>admin()||t.owner==me&&t.state!=3&&!t.archived
+function card(t){return '<article class="card" draggable="'+can(t)+'" ondragstart="drag='+t.id+';event.dataTransfer.setData(\'text/plain\',drag)" ondragend="setTimeout(()=>drag=null,100)" onclick="edit('+t.id+')"><div class="row">'+tag(t)+'<span class="grow"></span><span class="key">PG-'+t.id+'</span></div><h3>'+esc(t.topic)+'</h3>'+pr(t)+'<footer>'+due(t)+'<span class="grow"></span>'+(t.logs.some(l=>l.note)?icon('chat'):'')+avatar(t.owner)+'</footer></article>'}
+function draw(){
+let tasks=db.tasks.filter(t=>!!t.archived==(page==3)&&(sp<0||(t.sprint||0)==sp)&&(who<0||who==t.owner)&&(priority<0||priority==t.priority)&&(!late||overdue(t))&&('PG-'+t.id+' '+t.topic+' '+t.body+' '+db.users[t.owner].name).toLocaleLowerCase('tr').includes(q.trim().toLocaleLowerCase('tr')))
+let html=''
+if(page==0)html='<div class="board">'+states.map((s,i)=>{
+let rows=tasks.filter(t=>t.state==i)
+return '<div class="lane" ondragover="event.preventDefault();this.classList.add(\'over\')" ondragleave="this.classList.remove(\'over\')" ondrop="event.preventDefault();this.classList.remove(\'over\');move(drag,'+i+')"><div class="row"><span class="dot" style="background:'+colors[i]+'"></span>'+s+'<span class="count">'+rows.length+'</span><span class="grow"></span>'+(admin()?'<button class="plain" onclick="edit(0,'+i+')">'+icon('plus')+'</button>':'')+'</div>'+rows.map(card).join('')+(admin()?'<button class="plain add" onclick="edit(0,'+i+')">＋ Görev ekle</button>':'')+'</div>'}).join('')+'</div>'
+else if(page==2)html=db.users.map((u,i)=>!u?'':'<div class="row entry">'+avatar(i)+'<b>'+esc(u.name)+'</b> '+(u.admin?'Yönetici':'Personel')+'<span class="grow"></span>'+db.tasks.filter(t=>!t.archived&&t.owner==i&&t.state!=3).length+' açık görev '+(accounts[i]?esc(accounts[i][0])+(accounts[i][1]?' · Davet edildi':''):'')+(admin()&&i>0&&i!=me&&(me==0||!u.admin)?'<button onclick="invite('+i+')">'+(accounts[i]?'Yeni kod':'Davet et')+'</button>':'')+(admin()?'<button onclick="person('+i+')">Düzenle</button>':'')+'</div>').join('')
+else html=tasks.length?'<table><thead><tr><th>Kod</th><th>Başlık</th><th>Personel</th><th>Öncelik</th><th>Durum</th><th>Bitiş</th></tr></thead><tbody>'+tasks.map(t=>'<tr onclick="edit('+t.id+')"><td>PG-'+t.id+'</td><td style="max-width:300px">'+esc(t.topic)+'</td><td>'+esc(names()[t.owner])+'</td><td>'+pr(t)+'</td><td>'+states[t.state]+'</td><td>'+due(t)+'</td></tr>').join('')+'</tbody></table>':'<p>Gösterilecek görev yok.</p>'
+$('content').innerHTML=html}
+function log(t,msg,note=''){t.demo=false;t.logs.unshift({by:names()[me],when:new Date().toLocaleString('tr-TR'),msg,note})}
+function move(id,s){if(busy)return;drag=null;let t=find(id);if(!t||s==t.state)return;if(!can(t)||!admin()&&s==3)return toast('Tamamlama için yönetici onayı gerekir.')
+log(t,states[t.state]+' → '+states[s]);t.state=s;commit(states[s])}
+function form(title,body,action,submit,extra=''){
+let m=$('modal');m.innerHTML='<form><div class="row"><h2 class="grow">'+title+'</h2><button type="button" class="plain" onclick="this.closest(\'dialog\').close()">✕</button></div>'+body+'<p id="err"></p><div class="row">'+extra+'<span class="grow"></span><button type="button" onclick="this.closest(\'dialog\').close()">Kapat</button>'+(action?'<button class="primary">'+action+'</button>':'')+'</div></form>'
+m.querySelector('form').onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(e.target)))}
+m.showModal()}
+function person(i){
+if(!admin())return
+let u=db.users[i]||{}
+form(i==null?'Personel ekle':'Profili düzenle','<label>Ad soyad<input required name="name" maxlength="48" value="'+esc(u.name)+'"></label><label>Rol<select name="role" '+(i===0?'disabled':'')+'>'+options(['Personel','Yönetici'],+!!u.admin)+'</select></label>','Kaydet',f=>{
+let name=f.name.trim();if(!name||names().some((n,j)=>j!==i&&n?.toLocaleLowerCase('tr')===name.toLocaleLowerCase('tr')))return $('err').textContent='Benzersiz bir ad gir.'
+db.users[i??db.users.length]={name,admin:i===0||f.role=='1'};commit('Profil kaydedildi')})}
+function edit(id=0,state=0){if(busy)return;
+if(!id&&!admin())return
+let t=find(id)||{sprint:Math.max(0,sp),topic:'',body:'',owner:who>=0?who:me,state,type:0,priority:priority>=0?priority:1,start:day(),end:day(7),logs:[]}
+let disabled=admin()?'':' disabled',allowed=can(t)
+let select=(title,key,values,lock=disabled)=>'<label>'+title+'<select name="'+key+'"'+lock+'>'+options(values,t[key])+'</select></label>'
+let field=(title,key,type='date')=>'<label>'+title+'<input type="'+type+'" name="'+key+'" required maxlength="140" value="'+esc(t[key])+'"'+disabled+'></label>'
+form(id?'PG-'+id+' · Görev ayrıntıları':'Yeni görev',field('Başlık','topic','text')+'<label>Sprint'+sprintPicker(t.sprint||0,false)+'</label>'+'<label>Görev tanımı<textarea name="body"'+disabled+'>'+esc(t.body)+'</textarea></label><div class="row">'+select('Sorumlu','owner',names())+select('Durum','state',admin()||t.state==3?states:states.slice(0,3),allowed?'':' disabled')+'</div><div class="row">'+select('Tür','type',types)+select('Öncelik','priority',priorities)+'</div><div class="row">'+field('Başlangıç','start')+field('Bitiş','end')+'</div>'+(allowed?'<label>Geri bildirim<textarea name="note" placeholder="Bir yorum ekle…"></textarea></label>':'')+'<div class="history">'+t.logs.map(l=>'<div class="entry"><b>'+esc(l.by)+'</b> · '+esc(l.msg)+' <span class="muted">'+esc(l.when)+'</span>'+(l.note?'<br>'+esc(l.note):'')+'</div>').join('')+'</div>',allowed?(id?'Kaydet':'Görev oluştur'):'',f=>{
+if(!allowed)return
+if(admin()){
+if(!f.topic.trim()||f.start>f.end)return $('err').textContent='Başlığı ve tarih sırasını kontrol et.'
+Object.assign(t,{sprint:+f.sprint,topic:f.topic.trim(),body:f.body,owner:+f.owner,priority:+f.priority,type:+f.type,start:f.start,end:f.end})}
+if(!id){t.id=db.next++;db.tasks.unshift(t)}
+log(t,!id?'Oluşturuldu':t.state!=f.state?states[t.state]+' → '+states[f.state]:'Güncellendi',f.note.trim());t.state=+f.state
+if(sp>=0&&t.sprint!=sp)sp=-1;if(!id){q='';priority=who=-1;late=false}
+commit('PG-'+t.id+' kaydedildi')
+},admin()&&id?'<button type="button" onclick="archive('+id+')">'+(t.archived?'Geri al':'Arşivle')+'</button>':'')}
+function archive(id){if(!admin())return;let t=find(id);t.archived=!t.archived;let s=t.archived?'Arşivlendi':'Geri alındı';log(t,s);commit(s)}
+function clearDemo(){if(!admin())return;form('Örnekleri temizle','<p>Değiştirmediğin örnek görevler ve kullanılmayan örnek profiller silinecek. Kendi kayıtların korunacak.</p>','Temizle',()=>{
+db.tasks=db.tasks.filter(t=>!t.demo);db.users.forEach((u,i)=>{if(u?.demo&&!db.tasks.some(t=>t.owner==i))db.users[i]=null});who=-1;commit('Örnekler temizlendi')})}
+document.addEventListener('keydown',e=>{if(token&&e.metaKey&&!$('modal').open){if(e.key=='n'&&admin()){e.preventDefault();edit()}if(e.key=='f')document.querySelector('[type=search]')?.focus()}})
+function importOld(){
+if(!admin())return
+form('Eski görevleri aktar','<p>Eski veritabanında EskiGorevler.sql sorgusunu çalıştır. JSON sonucunun tamamını aşağıya yapıştır. Aynı eski görev numarası ikinci kez aktarılmaz.</p><label>Görevler<textarea required name="json" rows="8"></textarea></label>','İçe aktar',f=>{
+let temp=JSON.parse(JSON.stringify(db)),count=0
+try{
+let data=JSON.parse(f.json)
+if(!Array.isArray(data)||!data.length)throw Error()
+for(let row of data){
+let {Id,name,topic,body,startingDate:start,endDate:end,confirmed,FeedBack}=row
+if(!Number.isSafeInteger(Id)||![start,end].every(d=>/^\d{4}-\d\d-\d\d$/.test(d)&&new Date(d).toISOString().startsWith(d))||typeof topic!='string')throw Error()
+if(temp.tasks.some(t=>t.oldId===Id))continue
+name=name?.trim()||'Atanmamış'
+let owner=temp.users.findIndex(u=>u?.name===name)
+if(owner<0)owner=temp.users.push({name,admin:false})-1
+temp.users[owner].demo=false
+temp.tasks.push({id:temp.next++,oldId:Id,topic:topic.trim()||'Görev '+Id,body:String(body||''),owner,start,end,state:confirmed===true||confirmed===1?3:0,priority:1,type:0,logs:[{msg:'Eski görev #'+Id,by:name,when:'',note:String(FeedBack||'')}]})
+count++
+}
+}catch{return $('err').textContent='Veri okunamadı. Sorgu sonucunun tamamını kontrol et. Hiçbir kayıt değişmedi.'}
+db=temp;go(0);commit(count+' görev aktarıldı')
+})}
+
+
+let token='',rev=0,accounts={},notes=[],network=null,sp=-1,busy=false,epoch=0
+const admin=()=>!!db?.users[me]?.admin
+async function api(action,p={}){
+let r=await fetch('/'+action,{method:'POST',headers:{'Content-Type':'application/json','Authorization':token,'X-Desktop':window.desktopKey||''},body:JSON.stringify(p)})
+let v=await r.json()
+if(v.error){if(v.error==='Oturum kapandı.')loginPage(false);throw Error(v.error)}
+return v}
+const brand='<div class="brand"><span class="logo"><i></i><i></i><i></i></span>Görev Takip</div>'
+function loginPage(setup){
+$('offline').textContent=''
+token='';db=null;rev=0;epoch++;notes=[];accounts={};network=null;sp=-1
+$('modal').close();$('modal').innerHTML='';$('toast').textContent=''
+document.body.classList.add('locked')
+for(let id of ['side','bar','top','content'])$(id).innerHTML=''
+$('login').innerHTML=brand+'<form id="signin"><h2>'+(setup?'Yönetici hesabını oluştur':'Ekibine giriş yap')+'</h2><p>'+(setup?'İlk hesabınla personeli ve ağ paylaşımını yönetebilirsin.':'Kullanıcı adını ve parolanı ya da davet kodunu gir.')+'</p><label>Kullanıcı adı<input name="login" required autocapitalize="none" autocomplete="username" placeholder="yigit"></label><label>'+(setup?'Parola':'Parola veya davet kodu')+'<input required type="password" name="pw" autocomplete="'+(setup?'new':'current')+'-password"></label><div id="repeat">'+(setup?'<label>Parola tekrarı<input required type="password" name="again" autocomplete="new-password"></label>':'')+'</div><p id="error">'+(setup?'En az 12 karakter kullan.':'')+'</p><button class="primary">'+(setup?'Hesabı oluştur':'Giriş yap')+'</button></form>'
+$('signin').onsubmit=async e=>{
+e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),button=e.target.querySelector('button')
+button.disabled=true
+try{
+if(f.again!==undefined&&f.again!==(f.newpw||f.pw))throw Error('Parolalar eşleşmiyor.')
+let r=await api(setup?'setup':'login',f)
+if(r.activate){$('repeat').innerHTML='<label>Kendi parolan<input required name="newpw" type="password" autocomplete="new-password"></label><label>Parola tekrarı<input required name="again" type="password" autocomplete="new-password"></label>';$('error').textContent='En az 12 karakter kullan.';button.textContent='Hesabı etkinleştir';return}
+token=r.token;await refresh(true)
+}catch(err){if($('error'))$('error').textContent=err.message}finally{button.disabled=false}
+}}
+function consume(v){
+db=v.db||db;rev=v.rev;accounts=v.accounts;me=v.uid;notes=v.notes;network=v.network
+}
+async function refresh(first=false){
+if(!token||busy||drag!==null)return
+let before=epoch
+try{
+let v=await api('sync',{since:rev})
+if(before!==epoch||busy||$('modal').open||drag!==null||!token)return
+let newest=notes[0]?.[0]||0,changed=v.db||JSON.stringify(v.notes)!=JSON.stringify(notes)
+consume(v)
+if(first){document.body.classList.remove('locked');$('login').innerHTML='';go(0)}
+else if(changed){render();if(notes[0]?.[0]>newest)toast(notes[0][1])}
+$('offline').textContent=''
+}catch(err){$('offline').textContent='Bağlantı kurulamadı · '+err.message}}
+async function commit(msg){
+if(busy)return
+busy=true;epoch++
+try{
+let v=await api('write',{rev,db});consume(v);$('modal').close();render();toast(msg)
+}catch(err){$('modal').close();toast(err.message)
+if(token){try{consume(await api('sync'));render()}catch{loginPage(false)}}}
+finally{busy=false}}
+async function logout(){if(busy)return;epoch++;try{await api('logout')}finally{loginPage(false)}}
+function backup(){
+let link=document.createElement('a')
+let data=JSON.stringify(db,null,2)
+if(window.webkit?.messageHandlers?.backup){window.webkit.messageHandlers.backup.postMessage(data);return}
+link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));link.download='Pano-'+day()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)}
+function credentials(){
+form('Parolamı değiştir','<label>Mevcut parola<input name="pw" type="password" required></label><label>Yeni parola<input name="newpw" minlength="12" type="password" required></label>','Kaydet',async f=>{
+try{token=(await api('password',f)).token;$('modal').close();toast('Parola değiştirildi')}catch(e){$('err').textContent=e.message}})}
+function invite(i){
+form('Hesap erişimi','<p>'+esc(names()[i])+' için 24 saat geçerli tek kullanımlık kod oluştur. Varsa mevcut parola ve oturumlar iptal edilir.</p><label>Kullanıcı adı<input name="login" required value="'+esc(accounts[i]?.[0])+'"></label>','Kod oluştur',async f=>{
+try{
+let v=await api('invite',{uid:i,login:f.login})
+$('modal').close();consume(await api('sync'));render()
+form('Davet kodu','<p>'+esc(accounts[i][0])+' kullanıcısına bu kodu güvenli bir yolla ilet. İlk girişte kendi parolasını seçecek.</p><label>Tek kullanımlık kod<input readonly onclick="this.select()" value="'+esc(v.code)+'"></label>')
+}catch(e){$('err').textContent=e.message}})}
+function share(){
+let active=!!network.url
+form('Ekip bağlantısı',active?'<p>Bu Mac ve uygulama açıkken ekip üyeleri aynı ağda aşağıdaki adresi tarayıcıda açabilir. Yerel sertifikanın SHA-256 izini girişten önce karşılaştırın. Eşleşmiyorsa bağlanmayın.</p><label>Adres<input readonly onclick="this.select()" value="'+esc(network.url)+'"></label><label>SHA-256<textarea readonly>'+esc(network.fingerprint)+'</textarea></label>':'<p>Paylaşımı açtığında aynı ağdaki cihazlar giriş sayfasına erişebilir. Uygulama kapanınca paylaşım durur. Yalnızca güvendiğin ağlarda aç.</p>',active?'Paylaşımı kapat':'Paylaşımı aç',async ()=>{
+try{network=await api('share',{enabled:!active});$('modal').close();render();if(network.url)share();else toast('Paylaşım kapandı')}catch(e){$('err').textContent=e.message}})}
+function sprintPicker(value,all=true){
+return '<select name="sprint" '+(all?'onchange="sp=+this.value;render()"':admin()?'':'disabled')+'>'+(all?'<option value="-1">Tüm sprintler</option>':'')+'<option value="0" '+(value==0?'selected':'')+'>İş listesi</option>'+db.sprints.map(s=>'<option value="'+s.id+'" '+(s.id==value?'selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select>'}
+function sprintEdit(id){
+let s=db.sprints.find(s=>s.id==id)||{id:db.sprints.length+1,name:'',goal:'',start:day(),end:day(13),status:'plan'}
+form(id?'Sprinti düzenle':'Sprint oluştur','<label>Sprint adı<input required maxlength="64" name="name" value="'+esc(s.name)+'"></label><label>Hedef<textarea name="goal">'+esc(s.goal)+'</textarea></label><div class="row"><label>Başlangıç<input type="date" required name="start" value="'+s.start+'"></label><label>Bitiş<input type="date" required name="end" value="'+s.end+'"></label></div><label>Durum<select name="status">'+Object.entries(statusNames).map(([k,v])=>'<option value="'+k+'" '+(s.status==k?'selected':'')+'>'+v+'</option>').join('')+'</select></label>','Kaydet',f=>{
+if(!f.name.trim()||f.start>f.end)return $('err').textContent='Adı ve tarihleri kontrol et.'
+if(f.status=='active'&&db.sprints.some(x=>x.id!=id&&x.status=='active'))return $('err').textContent='Önce aktif sprinti kapat.'
+Object.assign(s,f);if(!id)db.sprints.unshift(s);commit('Sprint kaydedildi')})}
+const statusNames={plan:'Planlandı',active:'Aktif',closed:'Kapandı'}
+function metrics(tasks){
+let done=tasks.filter(t=>t.state==3),known=done.filter(t=>t.done)
+return [tasks.length,done.length,tasks.length-done.length,tasks.filter(overdue).length,known.length?known.filter(t=>t.done<=t.end).length+' / '+known.length:'—',tasks.length?Math.round(done.length/tasks.length*100)+'%':'—']}
+function extraPage(){
+let bar=$('bar'),body=$('content'),items=db.tasks.filter(t=>!t.archived)
+let header=(sub,btn='')=>bar.innerHTML='<div class="row"><div class="grow"><h1>'+tabs[page]+'</h1><p>'+sub+'</p></div>'+btn+'</div>'
+if(page==4){
+header('Tarihleri belirle, görevleri kartlarından sprintlere ata.',admin()?'<button class="primary" onclick="sprintEdit()">＋ Sprint oluştur</button>':'')
+body.innerHTML=db.sprints.map(s=>{
+let a=items.filter(t=>t.sprint==s.id),m=metrics(a)
+return '<article class="card"><div class="row"><b>'+esc(s.name)+'</b><span class="tag" style="background:#ede9ff;color:#5841b7">'+statusNames[s.status]+'</span><span class="grow"></span>'+date(s.start)+' – '+date(s.end)+'<button onclick="sp='+s.id+';go(0)">Panoyu aç</button>'+(admin()?'<button onclick="sprintEdit('+s.id+')">Düzenle</button>':'')+'</div><p>'+esc(s.goal)+'</p><p>'+m[1]+' / '+m[0]+' tamamlandı</p><progress max="'+(m[0]||1)+'" value="'+m[1]+'"></progress></article>'}).join('')||'<p>Henüz sprint yok.</p>'
+}else if(page==5){
+header('Arşiv ve örnek görevler hariç. Zamanında teslim sütunu, bitiş kaydı olan tamamlanmış işleri gösterir.',sprintPicker(sp))
+let a=items.filter(t=>!t.demo&&(sp<0||(t.sprint||0)==sp)),m=metrics(a)
+body.innerHTML='<div class="row">'+['Toplam','Tamamlanan','Açık','Geciken'].map((s,i)=>'<div class="card grow">'+s+'<h1>'+m[i]+'</h1></div>').join('')+'</div><table><thead><tr>'+['Personel','Toplam','Biten','Açık','Geciken','Zamanında teslim','Tamamlanma'].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+db.users.map((u,i)=>!u||(u.demo&&!a.some(t=>t.owner===i))?'':'<tr><td>'+esc(u.name)+'</td>'+metrics(a.filter(t=>t.owner==i)).map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}else{
+header('Atamalar, görev değişiklikleri, sprintler ve teslim hatırlatmaları.',notes.length?'<button onclick="markRead()">Tümünü okundu işaretle</button>':'')
+body.innerHTML=notes.map(([id,msg,task,when,read])=>'<div class="row entry">'+(!read?'<span class="dot" style="background:#6446ef"></span>':'')+'<div class="grow">'+esc(msg)+'<p>'+esc(when)+'</p></div>'+(task&&find(task)?'<button onclick="edit('+task+')">Görevi aç</button>':'')+'</div>').join('')||'<p>Henüz bildirim yok.</p>'
+}}
+async function markRead(){if(busy)return;busy=true;epoch++;try{consume(await api('read',{id:notes[0][0]}));render()}catch(e){toast(e.message)}finally{busy=false}}
+const started=api('status').then(v=>loginPage(v.setup)).catch(err=>$('offline').textContent=err.message)
+setInterval(()=>refresh(),5000)
+
+
+</script></html>
